@@ -1,0 +1,40 @@
+.cta-section {
+  padding: var(--sp-96) 0;
+}
+
+.cta-section__inner {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-24);
+}
+
+.cta-section__headline {
+  color: var(--color-text-primary-light);
+  display: flex;
+  flex-direction: column;
+}
+
+.cta-section__line {
+  display: block;
+}
+
+.cta-section__sub {
+  color: var(--color-text-secondary-light);
+  max-width: 520px;
+}
+
+.cta-section__btns {
+  display: flex;
+  gap: var(--sp-16);
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: var(--sp-8);
+}
+
+.cta-section__btn {
+  font-size: var(--text-body-size);
+  padding: var(--sp-12) var(--sp-32);
+  border-radius: var(--radius-standard);
+}

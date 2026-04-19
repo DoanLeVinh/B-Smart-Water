@@ -1,0 +1,10 @@
+/* Admin Dashboard — Apple-inspired */
+.admin-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--sp-24);
+}
+@media (max-width: 768px) {
+  .admin-grid { grid-template-columns: 1fr; }
+  .admin-grid > :first-child { grid-column: span 1; }
+}

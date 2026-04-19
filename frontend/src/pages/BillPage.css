@@ -1,0 +1,215 @@
+.bill-page__hero {
+  padding: calc(var(--nav-height) + var(--sp-64)) 0 var(--sp-64);
+  text-align: center;
+}
+
+.bill-page__hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-16);
+}
+
+.bill-page__title {
+  color: var(--color-white);
+}
+
+.bill-page__subtitle {
+  color: rgba(255,255,255,0.7);
+}
+
+.bill-page__body {
+  padding: var(--sp-64) 0 var(--sp-96);
+  min-height: 60vh;
+}
+
+/* Steps */
+.bill-steps {
+  max-width: 320px;
+  margin: 0 auto var(--sp-48);
+}
+
+/* Card */
+.bill-card {
+  max-width: 520px;
+  margin: 0 auto;
+  background-color: var(--color-white);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+  padding: var(--sp-40);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-20);
+}
+
+.bill-card__title {
+  color: var(--color-text-primary-light);
+}
+
+.bill-card__sub {
+  color: var(--color-text-secondary-light);
+}
+
+.bill-btn {
+  width: 100%;
+  height: 48px;
+  font-size: var(--text-body-size);
+  border-radius: var(--radius-standard);
+  gap: var(--sp-8);
+}
+
+.bill-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bill-error {
+  color: #c62828;
+  background-color: rgba(198, 40, 40, 0.08);
+  padding: var(--sp-10) var(--sp-14);
+  border-radius: var(--radius-standard);
+}
+
+.bill-hint {
+  color: var(--color-text-tertiary-light);
+  text-align: center;
+}
+
+.bill-otp-input {
+  font-size: 1.5rem;
+  text-align: center;
+  letter-spacing: 0.5rem;
+}
+
+.bill-otp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.bill-resend {
+  text-align: center;
+  color: var(--color-link-blue);
+  font-family: var(--font-text);
+  font-size: var(--text-link-size);
+  font-weight: 400;
+  letter-spacing: -0.224px;
+  text-decoration: none;
+}
+
+.bill-resend:hover {
+  text-decoration: underline;
+}
+
+/* Bill List */
+.bill-list-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.bill-list__title {
+  margin-bottom: var(--sp-32);
+  color: var(--color-text-primary-light);
+}
+
+.bill-table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+  background: var(--color-white);
+}
+
+.bill-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-text);
+  font-size: var(--text-link-size);
+}
+
+.bill-table th {
+  background-color: var(--color-gray-light);
+  padding: var(--sp-14) var(--sp-20);
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-text-secondary-light);
+  letter-spacing: -0.224px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  white-space: nowrap;
+}
+
+.bill-table td {
+  padding: var(--sp-16) var(--sp-20);
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+  color: var(--color-text-primary-light);
+  letter-spacing: -0.224px;
+}
+
+.bill-table tr:last-child td {
+  border-bottom: none;
+}
+
+.bill-table tr:hover td {
+  background-color: rgba(0,0,0,0.01);
+}
+
+.bill-table__actions {
+  display: flex;
+  gap: var(--sp-8);
+  align-items: center;
+}
+
+.bill-table__btn--detail {
+  font-family: var(--font-text);
+  font-size: var(--text-micro-size);
+  color: var(--color-link-blue);
+  font-weight: 400;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.bill-table__pay {
+  font-size: var(--text-micro-size) !important;
+  padding: 4px 10px !important;
+  height: 28px;
+}
+
+/* Detail */
+.bill-back {
+  color: var(--color-link-blue);
+  cursor: pointer;
+  margin-bottom: var(--sp-8);
+  text-align: left;
+}
+
+.bill-back:hover {
+  text-decoration: underline;
+}
+
+.bill-detail-period {
+  color: var(--color-text-secondary-light);
+  margin-top: calc(-1 * var(--sp-8));
+}
+
+.bill-detail-grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.bill-detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bill-detail-row--total {
+  padding: var(--sp-12) 0;
+}
+
+.bill-total-amount {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-apple-blue);
+  letter-spacing: -0.2px;
+}

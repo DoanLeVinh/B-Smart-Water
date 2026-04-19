@@ -1,0 +1,281 @@
+/* =========================================================
+   Portal Layout — Apple-inspired system UI
+   ========================================================= */
+
+.portal-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--surface-gray);
+}
+
+/* ── Glass Navigation (Apple-signature) ─────────────────────── */
+.portal-nav {
+  height: var(--nav-height);                        /* 48px */
+  background: var(--nav-bg);                        /* rgba(0,0,0,0.8) */
+  backdrop-filter: var(--nav-blur);                 /* saturate(180%) blur(20px) */
+  -webkit-backdrop-filter: var(--nav-blur);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--sp-20);
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+/* ── Brand ── */
+.portal-brand {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  min-width: 180px;
+}
+.portal-brand__name {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+/* ── Center title ── */
+.portal-nav__center {
+  flex: 1;
+  text-align: center;
+}
+.portal-nav__title {
+  font-size: var(--text-micro);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ── Right controls ── */
+.portal-nav__right {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-14);
+  min-width: 180px;
+  justify-content: flex-end;
+}
+
+/* ── User chip ── */
+.portal-user {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-9);
+}
+.portal-user__avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+.portal-user__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+}
+.portal-user__role {
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+}
+
+/* Sign-out link */
+.portal-signout {
+  font-family: var(--font-text);
+  font-size: var(--text-micro);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.55);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: color var(--ease-fast);
+  letter-spacing: -0.12px;
+}
+.portal-signout:hover { color: white; text-decoration: underline; }
+
+/* ── Body ─────────────────────────────────────────────────────── */
+.portal-body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ── Sidebar ──────────────────────────────────────────────────── */
+.portal-sidebar {
+  width: var(--sidebar-width);              /* 240px */
+  background: var(--sidebar-bg);            /* #1d1d1f */
+  overflow-y: auto;
+  flex-shrink: 0;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.08) transparent;
+}
+
+.sidebar-nav {
+  padding: var(--sp-14) var(--sp-10);
+}
+
+.sidebar-group {
+  margin-bottom: var(--sp-4);
+}
+.sidebar-group__title {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.28);
+  padding: var(--sp-14) var(--sp-11) var(--sp-5);
+  font-family: var(--font-text);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-10);
+  padding: 8px var(--sp-11);
+  border-radius: 8px;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.224px;
+  transition: background var(--ease-fast), color var(--ease-fast);
+  margin-bottom: 2px;
+  font-family: var(--font-text);
+}
+.sidebar-link:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: rgba(255, 255, 255, 0.85);
+}
+.sidebar-link--active {
+  background: rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+}
+
+.sidebar-link__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+.sidebar-link--active .sidebar-link__icon { opacity: 1; }
+.sidebar-link__label { flex: 1; line-height: 1.3; }
+
+/* ── Main Content ─────────────────────────────────────────────── */
+.portal-main {
+  flex: 1;
+  overflow-y: auto;
+  background: var(--surface-gray);
+}
+
+/* ── Scrollbars ─────────────────────────────────────────────── */
+.portal-sidebar::-webkit-scrollbar { width: 4px; }
+.portal-sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+.portal-main::-webkit-scrollbar { width: 6px; }
+.portal-main::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 3px; }
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .portal-sidebar { display: none; }
+  .portal-nav__center { display: none; }
+  .portal-user__info  { display: none; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Customer Portal Overrides — Coinbase-inspired white theme
+   ═══════════════════════════════════════════════════════════ */
+
+/* White glass nav for customers */
+.portal-nav--customer {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-bottom: 1px solid rgba(91, 97, 110, 0.15);
+}
+
+/* Logo — show image only, no text label */
+.portal-brand__logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
+/* User avatar — Coinbase Blue for customers */
+.portal-user__avatar--customer {
+  background: #0052ff;
+}
+
+/* Sign-out button — dark text on white nav */
+.portal-signout--customer {
+  color: rgba(10, 11, 13, 0.55);
+}
+.portal-signout--customer:hover { color: #0052ff; }
+
+/* Customer layout: white background */
+.portal-layout--customer .portal-main {
+  background: #f7f8fa;
+}
+
+/* Customer sidebar: white with subtle border */
+.portal-layout--customer .portal-sidebar {
+  background: #ffffff;
+  border-right: 1px solid rgba(91, 97, 110, 0.15);
+}
+
+/* Customer sidebar links: dark on white */
+.portal-layout--customer .sidebar-link {
+  color: rgba(10, 11, 13, 0.60);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.portal-layout--customer .sidebar-link:hover {
+  background: rgba(0, 82, 255, 0.06);
+  color: #0052ff;
+}
+.portal-layout--customer .sidebar-link--active {
+  background: rgba(0, 82, 255, 0.10);
+  color: #0052ff;
+  font-weight: 600;
+}
+.portal-layout--customer .sidebar-link--active .sidebar-link__icon { opacity: 1; }
+
+/* Customer sidebar group title */
+.portal-layout--customer .sidebar-group__title {
+  color: rgba(10, 11, 13, 0.35);
+}
+
+/* Customer user name/role colors on white nav */
+.portal-nav--customer .portal-user__name  { color: #0a0b0d; }
+.portal-nav--customer .portal-user__role  { color: rgba(10,11,13,0.45); }
+.portal-nav--customer .portal-nav__title  { color: rgba(10,11,13,0.50); }
+.portal-nav--customer .lang-btn            { color: rgba(10,11,13,0.60); }
+.portal-nav--customer .lang-btn.active     { background: #0052ff; color: white; }
+
+/* Customer layout: light bg */
+.portal-layout--customer { background: #f7f8fa; }
+
+/* ── Page content wrapper for customer pages ─────────────── */
+.cb-page {
+  padding: var(--cb-sp-10);
+  max-width: 1040px;
+}
+.cb-page--full { max-width: none; }

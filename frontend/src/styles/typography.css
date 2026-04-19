@@ -1,0 +1,153 @@
+/* =========================================================
+   B-Smart Water — Typography (Apple-inspired optical sizing)
+   SF Pro substitute: Inter with Apple tracking/line-height rules
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+
+/* ── Base reset ── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-text);
+  font-size: var(--text-body);           /* 17px */
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;             /* Apple body tracking */
+  color: var(--text-on-light);
+  background: var(--surface-gray);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  margin: 0;
+}
+
+/* ── Display type (20px+) — use font-display ── */
+.text-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);           /* 56px */
+  font-weight: 600;
+  line-height: 1.07;
+  letter-spacing: -0.28px;
+}
+
+.text-section {
+  font-family: var(--font-display);
+  font-size: var(--text-section);        /* 40px */
+  font-weight: 600;
+  line-height: 1.10;
+  letter-spacing: normal;
+}
+
+.text-tile {
+  font-family: var(--font-display);
+  font-size: var(--text-tile);           /* 28px */
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: 0.196px;
+}
+
+.text-card-title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);             /* 21px */
+  font-weight: 700;
+  line-height: 1.19;
+  letter-spacing: 0.231px;
+}
+
+.text-subheading {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);             /* 21px */
+  font-weight: 400;
+  line-height: 1.19;
+  letter-spacing: 0.231px;
+}
+
+/* ── Text type (below 20px) ── */
+.text-body {
+  font-family: var(--font-text);
+  font-size: var(--text-body);           /* 17px */
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.374px;
+}
+
+.text-body-em {
+  font-family: var(--font-text);
+  font-size: var(--text-body);           /* 17px */
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.374px;
+}
+
+.text-caption {
+  font-family: var(--font-text);
+  font-size: var(--text-sm);             /* 14px */
+  font-weight: 400;
+  line-height: 1.29;
+  letter-spacing: -0.224px;
+}
+
+.text-caption-em {
+  font-family: var(--font-text);
+  font-size: var(--text-sm);             /* 14px */
+  font-weight: 600;
+  line-height: 1.29;
+  letter-spacing: -0.224px;
+}
+
+.text-micro {
+  font-family: var(--font-text);
+  font-size: var(--text-micro);          /* 12px */
+  font-weight: 400;
+  line-height: 1.33;
+  letter-spacing: -0.12px;
+}
+
+.text-nano {
+  font-family: var(--font-text);
+  font-size: var(--text-nano);           /* 10px */
+  font-weight: 400;
+  line-height: 1.47;
+  letter-spacing: -0.08px;
+}
+
+/* ── Heading resets (h1-h6) ── */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1 { font-size: var(--text-hero);    line-height: 1.07; letter-spacing: -0.28px; }
+h2 { font-size: var(--text-section); line-height: 1.10; letter-spacing: -0.01em; }
+h3 { font-size: var(--text-tile);    line-height: 1.14; letter-spacing: 0.196px; }
+h4 { font-size: var(--text-xl);      line-height: 1.19; letter-spacing: 0.231px; }
+h5 { font-size: var(--text-body);    line-height: 1.47; letter-spacing: -0.374px; }
+
+p { margin: 0; }
+
+a {
+  color: var(--link-light);
+  text-decoration: none;
+  transition: opacity var(--ease-fast);
+}
+a:hover { text-decoration: underline; }
+
+/* ── Responsive type scaling ── */
+@media (max-width: 834px) {
+  .text-hero    { font-size: 2.5rem;  }  /* 40px on tablet */
+  .text-section { font-size: 2rem;    }
+  .text-tile    { font-size: 1.5rem;  }
+}
+@media (max-width: 480px) {
+  .text-hero    { font-size: 1.75rem; }  /* 28px on mobile */
+  .text-section { font-size: 1.5rem;  }
+  .text-tile    { font-size: 1.25rem; }
+}

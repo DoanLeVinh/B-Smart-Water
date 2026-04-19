@@ -1,0 +1,252 @@
+.meter-page { min-height: 100vh; }
+
+/* Login */
+.meter-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-20);
+}
+
+.meter-login__card {
+  background: var(--color-dark-surface-1);
+  border-radius: var(--radius-large);
+  padding: var(--sp-48) var(--sp-40);
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-20);
+}
+
+.meter-login__icon {
+  font-size: 3rem;
+  text-align: center;
+  margin-bottom: var(--sp-8);
+}
+
+.meter-login__title { color: var(--color-white); text-align: center; }
+.meter-login__sub { color: rgba(255,255,255,0.55); text-align: center; }
+
+.meter-login__btn {
+  width: 100%;
+  height: 48px;
+  font-size: var(--text-body-size);
+  border-radius: var(--radius-standard);
+  gap: var(--sp-8);
+  margin-top: var(--sp-4);
+}
+
+.meter-login__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.meter-login__hint { text-align: center; }
+
+/* Header */
+.meter-header {
+  padding: calc(var(--nav-height) + var(--sp-20)) 0 var(--sp-20);
+  background: var(--color-black);
+}
+
+.meter-header__inner {
+  max-width: var(--max-width-wide);
+  margin: 0 auto;
+  padding: 0 var(--sp-20);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-16);
+}
+
+.meter-header__title { color: var(--color-white); }
+
+.meter-header__actions {
+  display: flex;
+  gap: var(--sp-12);
+  align-items: center;
+}
+
+.meter-sync-btn {
+  font-family: var(--font-text);
+  font-size: var(--text-link-size);
+  font-weight: 600;
+  color: var(--color-bright-blue);
+  border: 1px solid var(--color-bright-blue);
+  padding: var(--sp-8) var(--sp-16);
+  border-radius: var(--radius-pill);
+  gap: var(--sp-6);
+  display: flex;
+  align-items: center;
+  transition: all var(--transition-fast);
+}
+
+.meter-sync-btn--ok {
+  border-color: #34c759;
+  color: #34c759;
+}
+
+.meter-sync-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.meter-logout-btn {
+  font-family: var(--font-text);
+  font-size: var(--text-link-size);
+  color: rgba(255,255,255,0.5);
+  padding: var(--sp-8) var(--sp-16);
+  transition: color var(--transition-fast);
+}
+
+.meter-logout-btn:hover { color: var(--color-white); }
+
+/* Offline banner */
+.meter-offline-banner {
+  background: rgba(255, 149, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 149, 0, 0.3);
+  padding: var(--sp-10) var(--sp-20);
+  text-align: center;
+  color: #b45309;
+}
+
+/* Body */
+.meter-body { padding: var(--sp-32) 0 var(--sp-80); }
+
+.meter-body__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--sp-24);
+  align-items: start;
+}
+
+/* Meter list */
+.meter-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-10);
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: var(--sp-4);
+}
+
+.meter-list::-webkit-scrollbar { width: 4px; }
+.meter-list::-webkit-scrollbar-track { background: transparent; }
+.meter-list::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+
+.meter-item {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-16);
+  padding: var(--sp-16) var(--sp-20);
+  cursor: pointer;
+  border: 2px solid transparent;
+  border-radius: var(--radius-standard);
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.meter-item:hover { border-color: rgba(0, 113, 227, 0.2); transform: translateX(3px); }
+.meter-item--selected { border-color: var(--color-apple-blue) !important; }
+.meter-item--done { opacity: 0.7; }
+.meter-item--abnormal { border-color: rgba(255, 59, 48, 0.2) !important; }
+
+.meter-item__num {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-circle);
+  background: var(--color-gray-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  color: var(--color-text-secondary-light);
+  flex-shrink: 0;
+}
+
+.meter-item__info { flex: 1; }
+.meter-item__code { color: var(--color-text-primary-light); }
+.meter-item__name { color: var(--color-text-secondary-light); }
+.meter-item__old { color: var(--color-text-tertiary-light); margin-top: 2px; }
+
+/* Reading form */
+.meter-form-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-20);
+}
+
+.meter-form {
+  padding: var(--sp-32);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-16);
+  border-radius: var(--radius-large);
+  box-shadow: var(--shadow-card);
+}
+
+.meter-form__customer { color: var(--color-text-secondary-light); }
+
+.meter-form__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--sp-10) 0;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.form-input--warn { border-color: #ff3b30 !important; }
+
+.meter-warn {
+  background: rgba(255, 59, 48, 0.08);
+  color: #c62828;
+  padding: var(--sp-10) var(--sp-14);
+  border-radius: var(--radius-standard);
+}
+
+.meter-consumption {
+  color: var(--color-apple-blue);
+  padding: var(--sp-8) var(--sp-14);
+  background: rgba(0, 113, 227, 0.06);
+  border-radius: var(--radius-standard);
+  text-align: center;
+}
+
+.meter-save-btn {
+  width: 100%;
+  height: 48px;
+  font-size: var(--text-body-size);
+  border-radius: var(--radius-standard);
+}
+
+.meter-save-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.meter-empty {
+  min-height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-large);
+}
+
+/* Progress card */
+.meter-progress-card {
+  padding: var(--sp-24);
+  border-radius: var(--radius-standard);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-12);
+}
+
+.meter-progress-bar {
+  height: 6px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.meter-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-apple-blue), var(--color-bright-blue));
+  border-radius: 3px;
+  transition: width 0.4s ease;
+}
+
+@media (max-width: 834px) {
+  .meter-body__grid { grid-template-columns: 1fr; }
+  .meter-list { max-height: 40vh; }
+}

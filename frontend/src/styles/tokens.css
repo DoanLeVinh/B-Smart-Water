@@ -1,0 +1,148 @@
+/* =========================================================
+   B-Smart Water — Design Tokens (Apple-inspired)
+   Single accent: #0071e3 | Surfaces: #000 ↔ #f5f5f7
+   ========================================================= */
+
+:root {
+  /* ── Accent (Apple Blue — ONLY chromatic color) ── */
+  --accent:         #0071e3;
+  --accent-hover:   #0077ed;
+  --accent-dark-bg: #2997ff;   /* Higher luminance for dark sections */
+  --link-light:     #0066cc;   /* Text links on light bg */
+  --link-dark:      #2997ff;   /* Text links on dark bg */
+  --focus-ring:     #0071e3;
+
+  /* ── Surfaces ── */
+  --surface-black:  #000000;   /* Hero, immersive sections */
+  --surface-gray:   #f5f5f7;   /* Informational sections */
+  --surface-white:  #ffffff;   /* Cards on gray bg */
+  --surface-dark1:  #272729;   /* Card on dark section */
+  --surface-dark2:  #1d1d1f;   /* Deepest dark surface */
+  --surface-dark3:  #2a2a2d;   /* Elevated dark card */
+
+  /* ── Text ── */
+  --text-on-light:  #1d1d1f;   /* Near-black on light bg */
+  --text-on-dark:   #ffffff;   /* White on dark bg */
+  --text-secondary: rgba(0, 0, 0, 0.80);   /* 80% on light */
+  --text-tertiary:  rgba(0, 0, 0, 0.48);   /* 48% on light */
+  --text-dark-sec:  rgba(255, 255, 255, 0.72); /* on dark */
+  --text-dark-ter:  rgba(255, 255, 255, 0.48); /* on dark */
+
+  /* ── Semantic (used sparingly) ── */
+  --color-success:  #34c759;
+  --color-warning:  #ff9f0a;
+  --color-danger:   #ff3b30;
+  --color-success-bg: rgba(52, 199, 89, 0.1);
+  --color-warning-bg: rgba(255, 159, 10, 0.1);
+  --color-danger-bg:  rgba(255, 59, 48, 0.12);
+  --color-success-text: #1a7f37;
+  --color-warning-text: #9a6700;
+  --color-danger-text:  #d70015;
+
+  /* ── Navigation Glass ── */
+  --nav-height:     48px;
+  --nav-bg:         rgba(0, 0, 0, 0.8);
+  --nav-blur:       saturate(180%) blur(20px);
+
+  /* ── Sidebar ── */
+  --sidebar-width:      240px;
+  --sidebar-bg:         #1d1d1f;
+
+  /* ── Shadows (ONE level, used sparingly) ── */
+  --shadow-card:    rgba(0, 0, 0, 0.22) 3px 5px 30px 0px;
+  --shadow-overlay: rgba(0, 0, 0, 0.04);
+
+  /* ── Button states ── */
+  --btn-active-bg:  #ededf2;
+  --btn-filter-bg:  #fafafc;
+
+  /* ── Border Radius (Apple scale) ── */
+  --radius-micro:   5px;    /* small tags */
+  --radius-btn:     8px;    /* buttons, product cards */
+  --radius-input:   11px;   /* search inputs */
+  --radius-panel:   12px;   /* feature panels, images */
+  --radius-pill:    980px;  /* CTA links, Learn more */
+  --radius-circle:  50%;
+
+  /* ── Spacing (base 8px) ── */
+  --sp-2:  2px;    --sp-4:  4px;    --sp-5:  5px;
+  --sp-6:  6px;    --sp-7:  7px;    --sp-8:  8px;
+  --sp-9:  9px;    --sp-10: 10px;   --sp-11: 11px;
+  --sp-14: 14px;   --sp-15: 15px;   --sp-16: 16px;
+  --sp-20: 20px;   --sp-24: 24px;   --sp-28: 28px;
+  --sp-32: 32px;   --sp-40: 40px;   --sp-48: 48px;
+  --sp-56: 56px;   --sp-64: 64px;   --sp-80: 80px;
+  --sp-96: 96px;   --sp-128: 128px;
+
+  /* ── Layout ── */
+  --max-width:    980px;
+  --content-wide: 1200px;
+
+  /* ── Typography ── */
+  /* SF Pro substitute: Inter with Apple optical sizing tuning */
+  --font-display: "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-text:    "Inter", -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-mono:    "SF Mono", "Fira Code", monospace;
+
+  /* ── Type Scale ── */
+  --text-nano:   0.625rem;   /* 10px */
+  --text-micro:  0.75rem;    /* 12px */
+  --text-sm:     0.875rem;   /* 14px */
+  --text-body:   1.0625rem;  /* 17px — Apple body */
+  --text-lg:     1.125rem;   /* 18px */
+  --text-xl:     1.3125rem;  /* 21px */
+  --text-tile:   1.75rem;    /* 28px */
+  --text-section:2.5rem;     /* 40px */
+  --text-hero:   3.5rem;     /* 56px */
+
+  /* ── Transitions ── */
+  --ease-fast:  0.15s ease;
+  --ease-mid:   0.25s ease;
+  --ease-slow:  0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Dark section overrides ── */
+[data-theme="dark"] {
+  --text-primary-current: var(--text-on-dark);
+  --text-secondary-current: var(--text-dark-sec);
+  --link-current: var(--link-dark);
+}
+
+/* ── Legacy aliases (backward-compat for old page CSS files) ──────────
+   These ensure pages using older token names get the correct Apple Blue
+   ─────────────────────────────────────────────────────────────────── */
+:root {
+  /* Old accent names → Apple Blue */
+  --color-apple-blue:         #0071e3;   /* → --accent */
+  --color-bright-blue:        #2997ff;   /* → --accent-dark-bg (links on dark) */
+  --color-link-blue:          #0066cc;   /* → --link-light */
+
+  /* Old surface names */
+  --color-white:              #ffffff;
+  --color-black:              #000000;
+  --color-gray-light:         #f5f5f7;   /* → --surface-gray */
+  --color-dark-surface-1:     #272729;   /* → --surface-dark1 */
+  --color-dark-surface-2:     #1d1d1f;   /* → --surface-dark2 */
+
+  /* Old text names */
+  --color-text-primary-light:   #1d1d1f;               /* → --text-on-light */
+  --color-text-secondary-light: rgba(0, 0, 0, 0.80);   /* → --text-secondary */
+  --color-text-tertiary-light:  rgba(0, 0, 0, 0.48);   /* → --text-tertiary */
+
+  /* Old radius names */
+  --radius-standard:    8px;    /* → --radius-btn */
+  --radius-comfortable: 11px;   /* → --radius-input */
+  --radius-large:       12px;   /* → --radius-panel */
+  --radius-circle:      50%;    /* → --radius-circle */
+
+  /* Old max-width names */
+  --max-width-wide:     1200px; /* → --content-wide */
+
+  /* Old text size names */
+  --text-body-size:     1.0625rem;  /* 17px */
+  --text-link-size:     0.875rem;   /* 14px */
+  --text-micro-size:    0.75rem;    /* 12px */
+
+  /* Old transitions */
+  --transition-fast:    0.15s ease; /* → --ease-fast */
+}

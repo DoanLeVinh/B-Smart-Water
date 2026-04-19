@@ -1,0 +1,33 @@
+/* Navigation extra styles (main styles in components.css) */
+
+.nav__mobile-link--active {
+  color: var(--color-apple-blue) !important;
+}
+
+.nav__mobile-lang {
+  display: flex;
+  gap: var(--sp-12);
+  padding: var(--sp-24) 0;
+  margin-top: auto;
+}
+
+.nav__mobile-lang .nav__lang-btn {
+  font-size: var(--text-link-size);
+  padding: var(--sp-8) var(--sp-20);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-pill);
+  color: rgba(255,255,255,0.7);
+}
+
+.nav__mobile-lang .nav__lang-btn--active {
+  background-color: var(--color-apple-blue);
+  border-color: var(--color-apple-blue);
+  color: var(--color-white);
+}
+
+.nav__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9997;
+  background: transparent;
+}
